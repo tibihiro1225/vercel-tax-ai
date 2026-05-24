@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>税理士のためのAI活用入門</title>
+<style>
+  :root {
+    --bg: #fafafa; --fg: #222; --muted: #666;
+    --good: #2e7d32; --ok: #1976d2; --warn: #ed6c02; --bad: #c62828;
+    --line: #e0e0e0; --accent: #f5f5f5;
+  }
+  body {
+    font-family: -apple-system, "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg); color: var(--fg);
+    max-width: 760px; margin: 0 auto; padding: 40px 24px;
+    line-height: 1.9; font-size: 16px;
+  }
+  h1 {
+    border-bottom: 3px solid var(--ok);
+    padding-bottom: 12px; margin-bottom: 4px;
+    font-size: 1.7em;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05em; margin-bottom: 32px;
+  }
+  h2 {
+    border-left: 6px solid var(--ok);
+    padding-left: 14px; margin-top: 48px;
+    font-size: 1.4em;
+  }
+  h3 {
+    color: var(--ok); margin-top: 32px;
+    font-size: 1.15em; border-bottom: 1px dashed var(--line);
+    padding-bottom: 4px;
+  }
+  p { margin: 12px 0; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 6px 0; }
+  strong { color: var(--bad); font-weight: bold; }
+  .scene-tag {
+    display: inline-block; font-size: 0.75em;
+    padding: 2px 10px; border-radius: 12px;
+    margin-left: 10px; vertical-align: middle;
+    font-weight: normal; color: white;
+  }
+  .tag-running { background: var(--good); }
+  .tag-experimental { background: var(--warn); }
+  .tag-ongoing { background: var(--ok); }
+  .ai-badge {
+    display: inline-block;
+    background: var(--accent); border: 1px solid var(--line);
+    padding: 2px 8px; border-radius: 4px;
+    font-size: 0.85em; font-weight: bold;
+    color: var(--fg); margin-right: 6px;
+  }
+  .warn-section {
+    background: #fff7e6; border-left: 6px solid var(--warn);
+    padding: 14px 20px; margin: 16px 0; border-radius: 4px;
+  }
+  .warn-section h3 {
+    color: var(--warn); border: none; margin-top: 0;
+    padding: 0;
+  }
+  .future-section {
+    background: #e3f2fd; border-left: 6px solid var(--ok);
+    padding: 14px 20px; margin: 16px 0; border-radius: 4px;
+  }
+  .meta {
+    color: var(--muted); font-size: 0.9em;
+    text-align: right; margin-top: 60px;
+    border-top: 1px solid var(--line); padding-top: 16px;
+  }
+  .disclaimer {
+    background: var(--accent); padding: 14px 18px;
+    border-radius: 6px; font-size: 0.9em;
+    color: var(--muted); margin-top: 28px;
+  }
+  .flow {
+    background: white; border: 1px solid var(--line);
+    padding: 12px 16px; border-radius: 6px;
+    margin: 14px 0; font-size: 0.95em;
+  }
+  .flow ol { margin: 4px 0; padding-left: 22px; }
+</style>
+</head>
+<body>
+
+<h1>税理士のためのAI活用入門</h1>
+<p class="subtitle">〜会計事務所が実体験で取り組んでいる4つの活用シーン〜</p>
+
+<h2>はじめに</h2>
+<p>こんにちは、Peroです。税理士法人でマネージャーを務めながら、AI活用の実証実験を進めています。</p>
+<p>最近、税理士業界でも「AIで業務効率化したい」「でも何から始めればいいかわからない」という声をよく聞きます。本記事では、私が実際に AI を業務に取り入れて感じた <strong>「使えるシーン」と「始めるときの注意点」</strong> をまとめます。</p>
+<p>結論を先に書くと、AI活用は <strong>「自分の業務を AI と壁打ちしながら、一緒に作っていく」</strong> ことから始まります。</p>
+
+<h2>なぜ今、税理士事務所にAIが必要か</h2>
+<p>税理士業界は近年、以下の課題を抱えています：</p>
+<ul>
+  <li><strong>人手不足</strong>：若手の採用が困難</li>
+  <li><strong>業務量の増加</strong>：インボイス制度・電子帳簿保存法などの新制度対応</li>
+  <li><strong>顧問先の高度化要求</strong>：単なる申告代行ではなく「経営の伴走者」が求められる</li>
+</ul>
+<p>これらに人海戦術で対応するには限界があります。他業界（製造・金融）では既にAI活用が当たり前になってきており、税理士業界も例外ではありません。</p>
+<p>ただし、AIは <strong>「魔法の道具ではなく、業務を支える補佐役」</strong> という捉え方が現実的です。本記事ではその目線で、具体的なシーンを紹介します。</p>
+
+<h2>AIが税理士事務所で使える4つのシーン</h2>
+
+<h3>① AIとの壁打ちで業務効率化を作る<span class="scene-tag tag-ongoing">継続中</span></h3>
+<p><span class="ai-badge">Gemini</span></p>
+<p>すべての活用は、ここから始まります。</p>
+<p>「これって AI で効率化できないかな？」と思った業務を、AIに直接相談します。実現可能性を AI と一緒に検討し、壁打ちしながら作っていくのです。</p>
+<p><strong>やっていること：</strong></p>
+<ul>
+  <li>業務の中で「手間がかかっているな」と感じた瞬間にAIに相談</li>
+  <li>「どうやったら自動化できるか」のアイデアを AI と一緒に整理</li>
+  <li>「Must / あったら良い / 将来」に機能を分けて、小さく始める</li>
+  <li>実装できそうなら、AI に手順を聞きながら作っていく</li>
+</ul>
+<p>本記事で紹介する②③④の自動化も、すべてこの壁打ちから生まれました。</p>
+<div class="flow">
+  <strong>壁打ちの始め方：</strong>
+  <ol>
+    <li>「○○の業務、AIで効率化したい」と1行でAIに投げる</li>
+    <li>AIが「こういう方法がある」と提案してくる</li>
+    <li>「これは難しい」「これは試したい」と返事</li>
+    <li>具体的な実装手順を一緒に詰める</li>
+  </ol>
+</div>
+
+<h3>② マネーフォワード自動仕訳登録<span class="scene-tag tag-running">稼働中</span></h3>
+<p><span class="ai-badge">Claude</span><span class="ai-badge">OCR：Google検討中</span></p>
+<p>毎月の仕訳登録は、件数が多いほど時間を消費します。マネーフォワード（クラウド会計ソフト）への仕訳登録を AI で半自動化しています。</p>
+<p><strong>フロー：</strong></p>
+<div class="flow">
+  <ol>
+    <li>Excel に「自動仕訳を行う顧客」と「対象月」を入力</li>
+    <li>Excel データと預かり資料を Claude に渡す</li>
+    <li>Claude が内容を確認</li>
+    <li>Claude が仕訳を実行（マネーフォワードへ）</li>
+  </ol>
+</div>
+<p>OCR（紙の資料を文字データ化する技術）の精度向上のため、今後 Google の OCR への切り替えも検討しています。</p>
+
+<h3>③ 遺産分割協議書の自動作成<span class="scene-tag tag-experimental">実験段階</span></h3>
+<p><span class="ai-badge">Claude</span></p>
+<p>相続案件の必須書類「遺産分割協議書」。ひな形をもとに、実際の分け方に合わせて書き換える作業を AI に任せる試みを進めています。</p>
+<p><strong>やっていること：</strong></p>
+<ul>
+  <li>ひな形を Claude に渡す</li>
+  <li>実際の相続人・分割内容を伝える</li>
+  <li>Claude が条文や記載を実態に合わせて書き換える</li>
+  <li><strong>最終確認は必ず人間が行う</strong></li>
+</ul>
+<p><strong>削減見込み：</strong> 1件あたり <strong>30分〜1時間</strong> の作成時間を短縮できる試算です。</p>
+<p>現在は精度を上げる実験段階で、検証が済み次第、社内リリース予定です。</p>
+
+<h3>④ 預金通帳のスプレッドシートデータ化<span class="scene-tag tag-running">稼働中</span></h3>
+<p><span class="ai-badge">Gemini（gem）</span></p>
+<p>紙の預金通帳をスプレッドシートに転記する作業を AI で自動化しています。</p>
+<p><strong>フロー：</strong></p>
+<div class="flow">
+  <ol>
+    <li>通帳を Googleドライブのスキャン機能 or スキャンスナップで PDF 化</li>
+    <li>カスタマイズした Gemini の <strong>gem</strong> に PDF を投入</li>
+    <li>スプレッドシート形式の構造化データが出力される</li>
+  </ol>
+</div>
+<p><strong>※ gem＝Geminiのカスタマイズアシスタント機能。</strong>特定タスクに最適化した「自分専用 AI」を作れる仕組み。</p>
+
+<h2>今後の展望</h2>
+<div class="future-section">
+<p>壁打ちは継続中なので、今後さらに以下のような業務にも AI 活用を広げる予定です：</p>
+<ul>
+  <li><strong>顧客への説明資料の作成</strong>（専門用語の噛み砕き・資料化）</li>
+  <li><strong>税法・通達の調査補助</strong>（最新の改正情報・解釈の整理）</li>
+  <li><strong>電子帳簿保存法対応の文書整理</strong>（スキャン文書の分類・保管）</li>
+</ul>
+<p>「これも自動化できそう」と思ったら、まず AI と壁打ちから始める。それを習慣にしています。</p>
+</div>
+
+<h2>始める時の注意点</h2>
+<p>AIは便利ですが、<strong>税理士業務には特有のリスク</strong>があります。以下は必ず守るべきポイントです。</p>
+
+<div class="warn-section">
+<h3>⚠️ 顧客情報の取り扱い</h3>
+<p>顧問先の固有名詞・金額・個人情報は、AIに渡す前に <strong>マスキング</strong> すること。「顧問先A社」「金額X」のように置き換える運用が安全です。</p>
+</div>
+
+<div class="warn-section">
+<h3>⚠️ 税理士法に抵触する表現</h3>
+<p>AIが生成した文章をそのまま外部発信すると、税理士法違反になる可能性があります。「節税対策します」「税務相談を承ります」など、無資格者ができない業務を示唆する表現は要注意。</p>
+</div>
+
+<div class="warn-section">
+<h3>⚠️ API利用料金</h3>
+<p>AIの利用には費用がかかります（月3,000〜30,000円が目安）。<strong>上限を設定</strong> しておかないと、想定外の課金が発生します。</p>
+</div>
+
+<div class="warn-section">
+<h3>⚠️ AIの間違いを鵜呑みにしない</h3>
+<p>AIは説得力のある「間違い」を生成することがあります。<strong>最終確認は必ず人がやる</strong> を徹底してください。特に税務判断・法的書類は要注意です。</p>
+</div>
+
+<h2>最初の一歩</h2>
+<p>「結局、何から始めればいい？」という方には、以下の順序をおすすめします：</p>
+<ol>
+  <li><strong>ChatGPT・Claude・Gemini のいずれかを契約する</strong>（月3,000円程度）</li>
+  <li><strong>「これ手間だな」と感じる業務を1つ選ぶ</strong></li>
+  <li><strong>AI に壁打ちしてみる</strong>（「○○を自動化したい」と相談）</li>
+  <li><strong>小さく試して、効果が出たら次へ</strong></li>
+</ol>
+<p>いきなり大規模に導入せず、<strong>小さく試して、効果を見て、広げる</strong> がコツです。</p>
+
+<h2>まとめ</h2>
+<p>AIは「税理士の仕事を奪うもの」ではなく、<strong>「税理士が本来やるべき仕事に集中できるよう支える補佐役」</strong> だと考えています。</p>
+<p>マネーフォワード仕訳・遺産分割協議書・通帳データ化といった「手間はかかるが付加価値が低い」業務をAIに任せれば、人は「顧問先との対話」「複雑な税務判断」など、<strong>人にしかできない高付加価値の業務</strong> に時間を使えます。</p>
+<p>まずは1つの業務から、AIと壁打ちしてみてはいかがでしょうか。</p>
+
+<div class="disclaimer">
+<strong>免責事項</strong><br>
+本記事は一般的な情報提供を目的としています。個別の税務相談・税務代行・節税の助言は含みません。実際の業務適用は、各事務所の状況に応じて慎重にご判断ください。
+</div>
+
+<p class="meta">執筆者：Pero（税理士法人マネージャー / AI活用実証中）</p>
+
+</body>
+</html>
